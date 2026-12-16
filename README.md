@@ -64,60 +64,10 @@ The dataset has the columns `Cabin`, `Ticket`, `number` (how many passengers the
 - Pandas
 - Matplotlib
 
-## Project Structure
-
-```
-.
-├── Day33-Handling-Mixed-Variables.ipynb   # Main notebook
-├── titanic.csv                            # Dataset
-└── README.md
-```
-
-## Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/RahulBhavsar7982/<your-repo-name>.git
-   cd <your-repo-name>
-   ```
-
-2. **Install the dependencies**
-   ```bash
-   pip install numpy pandas matplotlib jupyter
-   ```
-
-3. **Launch the notebook**
-   ```bash
-   jupyter notebook Day33-Handling-Mixed-Variables.ipynb
-   ```
-
-> **Note:** Make sure `titanic.csv` is in the same folder as the notebook.
-
-## Example
-
-```python
-# Cabin: 'C85' -> deck letter 'C' and number 85
-df['cabin_cat'] = df['Cabin'].str[0]
-df['cabin_num'] = pd.to_numeric(df['Cabin'].str.extract(r'(\d+)')[0])
-
-# Ticket: 'A/5 21171' -> prefix 'A/5' and number 21171
-df['ticket_num'] = pd.to_numeric(df['Ticket'].apply(lambda s: s.split()[-1]), errors='coerce')
-df['ticket_cat'] = df['Ticket'].apply(lambda s: s.split()[0])
-df['ticket_cat'] = df['ticket_cat'].where(~df['ticket_cat'].str.isdigit())
-```
-
 ## Author
 
 **Rahul Bhavsar**
 B.Sc. Computer Science student | Aspiring Data Scientist
 GitHub: [@RahulBhavsar7982](https://github.com/RahulBhavsar7982)
-
-## Next Steps
-
-- Clean the ticket prefixes (make them uppercase and remove dots and slashes so `A/5` and `A./5.` match)
-- Encode the new categorical columns and test whether they help predict `Survived`
-- Combine all the steps in a `FunctionTransformer` inside a `Pipeline`
-
----
 
 If you found this useful, consider giving the repo a star.
